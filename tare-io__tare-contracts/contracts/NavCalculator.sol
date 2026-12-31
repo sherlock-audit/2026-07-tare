@@ -90,7 +90,7 @@ contract NavCalculator is INavCalculator, GuardianAccessControl {
       uint256 factoredPrincipal = (uint256(unreturnedInvestorPrincipal) *
         _bucketFactor(loanData.status, loanData.nextDueDate)) / WAD_UNIT;
 
-      totalValue += factoredPrincipal + uint256(collectedCash);
+      totalValue += factoredPrincipal;
     }
   }
 
@@ -127,13 +127,6 @@ contract NavCalculator is INavCalculator, GuardianAccessControl {
     require(factor <= WAD_UNIT, FactorExceedsWad());
     discountFactors[bucket] = factor;
     emit DiscountFactorUpdated(bucket, factor);
-  }
-
-  // ─────────────────────── View Functions ─────────────────────────
-
-  /// @inheritdoc INavCalculator
-  function getDiscountFactor(ValuationBucket bucket) external view returns (uint256) {
-    return discountFactors[bucket];
   }
 
   // ───────────────────── Internal Functions ─────────────────────
