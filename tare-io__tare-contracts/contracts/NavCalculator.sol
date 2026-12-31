@@ -90,7 +90,7 @@ contract NavCalculator is INavCalculator, GuardianAccessControl {
       uint256 factoredPrincipal = (uint256(unreturnedInvestorPrincipal) *
         _bucketFactor(loanData.status, loanData.nextDueDate)) / WAD_UNIT;
 
-      totalValue += factoredPrincipal + uint256(collectedCash);
+      totalValue += factoredPrincipal;
     }
   }
 
